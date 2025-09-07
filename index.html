@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>er / ir / ur Story & Activities</title>
+<style>
+  :root{
+    --card:#ffffff;
+    --ink:#1f2937;
+    --soft:#f3f4f6;
+    --ok:#16a34a;
+    --no:#dc2626;
+    --accent:#2563eb;
+    --muted:#6b7280;
+  }
+  body{
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
+    color:var(--ink); background:#fafafa; line-height:1.55; margin:0; padding:0 0 4rem;
+  }
+  .wrap{max-width:960px; margin:0 auto; padding:1.25rem;}
+  h1,h2{line-height:1.2; margin:1rem 0 .5rem}
+  h1{font-size:1.6rem}
+  h2{font-size:1.25rem}
+  .card{background:var(--card); border:1px solid #e5e7eb; border-radius:14px; padding:1rem 1.25rem; box-shadow:0 2px 6px rgba(0,0,0,.04); margin:1rem 0;}
+  .muted{color:var(--muted)}
+  .controls{display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.75rem}
+  .btn{
+    background:var(--accent); color:#fff; border:none; padding:.6rem .9rem; border-radius:10px;
+    cursor:pointer; font-weight:600; letter-spacing:.2px;
+  }
+  .btn.secondary{ background:#6b7280; }
+  .btn:disabled{opacity:.5; cursor:not-allowed}
+  .third{width:33%}
+  input[type="text"], select, textarea{
+    width:33%; min-width:220px; max-width:100%;
+    padding:.55rem .6rem; border:1px solid #d1d5db; border-radius:10px; font-size:1rem;
+    background:#fff;
+  }
+  .feedback{margin-top:.5rem; font-weight:600}
+  .ok{color:var(--ok)}
+  .no{color:var(--no)}
+  .story{font-size:1.05rem}
+  .svgbox{width:100%; background:linear-gradient(180deg,#eef2ff,#ffffff); border:1px solid #e5e7eb; border-radius:16px; margin-bottom:1rem}
+  .pair{display:flex; align-items:center; gap:.75rem; margin:.4rem 0}
+  .pair label{min-width:140px; font-weight:600}
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:.75rem}
+  .bank, .drop{
+    background:var(--soft); border:1px dashed #cbd5e1; border-radius:12px; min-height:90px; padding:.5rem; display:flex; gap:.5rem; flex-wrap:wrap;
+  }
+  .chip{
+    user-select:none; background:#fff; border:1px solid #d1d5db; border-radius:999px; padding:.35rem .6rem;
+    cursor:grab; box-shadow:0 1px 3px rgba(0,0,0,.06);
+  }
+  .correct{outline:2px solid var(--ok)}
+  .incorrect{outline:2px solid var(--no)}
+  .legend{font-size:.95rem; font-weight:700; margin-bottom:.25rem}
+  .small{font-size:.925rem}
+  ul.tight{margin:.2rem 0 .4rem .9rem; padding:0}
+  ul.tight li{margin:.2rem 0}
+  .hidden{display:none}
+  .hr{height:1px; background:#e5e7eb; margin:.75rem 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Simple Illustration (inline SVG) -->
+  <div class="svgbox card" aria-hidden="true">
+    <svg viewBox="0 0 960 260" width="100%" height="260" role="img">
+      <title>Simple scene: a worker, a nurse, and a bird near a river bank</title>
+      <defs>
+        <linearGradient id="g1" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="#93c5fd"/>
+          <stop offset="100%" stop-color="#dbeafe"/>
+        </linearGradient>
+      </defs>
+      <!-- sky -->
+      <rect x="0" y="0" width="960" height="160" fill="url(#g1)"/>
+      <!-- river -->
+      <rect x="0" y="160" width="960" height="40" fill="#60a5fa" />
+      <!-- grass -->
+      <rect x="0" y="200" width="960" height="60" fill="#86efac"/>
+      <!-- sun -->
+      <circle cx="90" cy="60" r="28" fill="#fde047"/>
+      <!-- tree -->
+      <rect x="770" y="160" width="16" height="60" fill="#9a6a3a"/>
+      <circle cx="778" cy="130" r="38" fill="#22c55e"/>
+      <!-- worker -->
+      <circle cx="230" cy="150" r="16" fill="#fcd34d"/>
+      <rect x="212" y="166" width="36" height="46" rx="6" fill="#64748b"/>
+      <rect x="212" y="212" width="14" height="20" fill="#475569"/>
+      <rect x="234" y="212" width="14" height="20" fill="#475569"/>
+      <rect x="246" y="176" width="18" height="10" fill="#94a3b8"/>
+      <!-- nurse -->
+      <circle cx="430" cy="150" r="16" fill="#fbcfe8"/>
+      <rect x="412" y="166" width="36" height="46" rx="6" fill="#e0e7ff"/>
+      <rect x="412" y="212" width="14" height="20" fill="#a5b4fc"/>
+      <rect x="434" y="212" width="14" height="20" fill="#a5b4fc"/>
+      <rect x="446" y="176" width="18" height="10" fill="#c7d2fe"/>
+      <rect x="425" y="176" width="10" height="10" fill="#ef4444"/>
+      <!-- bird -->
+      <ellipse cx="620" cy="140" rx="16" ry="12" fill="#6b7280"/>
+      <circle cx="633" cy="138" r="6" fill="#6b7280"/>
+      <polygon points="639,138 650,143 639,147" fill="#f59e0b"/>
+      <line x1="612" y1="146" x2="602" y2="152" stroke="#6b7280" stroke-width="3"/>
+      <line x1="626" y1="146" x2="636" y2="152" stroke="#6b7280" stroke-width="3"/>
+    </svg>
+  </div>
+
+  <div class="card">
+    <h1>At the River: A Short Story with <em>er</em>, <em>ir</em>, and <em>ur</em></h1>
+    <div class="story">
+      <p>
+        It is a clear winter morning. Esther is a <strong>worker</strong> at a small cafe near the
+        <strong>river</strong>. Her sister, Mina, is a <strong>nurse</strong> at the clinic across the street. They
+        meet before work and take a short walk. A small <strong>bird</strong> sits on a purple sign. It sings a tiny song.
+      </p>
+      <p>
+        “Let’s order early,” Esther says. She buys a warm burger and tea. Mina orders yogurt and fruit.
+        They sit by the water. The first light is silver on the river. They talk about their day.
+        Mina will help an older man with a sore <strong>arm</strong>. Esther will serve lunch and fill
+        <strong>orders</strong>.
+      </p>
+      <p>
+        A cold wind starts to <strong>turn</strong>. Esther zips her jacket over her blue <strong>shirt</strong>.
+        Mina puts on a long <strong>skirt</strong> and laughs. “We better hurry,” she says.
+        They stand and take their cups to the bin. A girl drops her purse, and her coins spill in the dirt.
+        Esther is quick. She picks up the coins and gives them back.
+      </p>
+      <p>
+        The bird swirls into the air. The sisters wave and walk to work. It is only seven thirty,
+        but the street is busy. Trucks rumble, and the clinic doors slide open. Esther and Mina feel calm.
+        Their small morning walk gives them good energy for the day.
+      </p>
+    </div>
+  </div>
+
+  <!-- Activity 1: Vocabulary Matching -->
+  <div class="card" id="vocab">
+    <h2>Activity 1 — Vocabulary Matching</h2>
+    <p class="small muted">Choose the <strong>meaning</strong> for each word.</p>
+    <div id="vocabRows"></div>
+    <div class="controls">
+      <button class="btn" id="vocabCheck">Check Answers</button>
+      <button class="btn secondary hidden" id="vocabShow">Show Correct Answers</button>
+    </div>
+    <div id="vocabFeedback" class="feedback"></div>
+    <div class="hr"></div>
+    <div class="small muted">
+      <strong>Words:</strong> worker, nurse, first, bird, turn, purple
+      <ul class="tight">
+        <li>Answer choices are simplified definitions and appear in random order.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Activity 2: Gapfill -->
+  <div class="card" id="gapfill">
+    <h2>Activity 2 — Gapfill</h2>
+    <p class="small muted">Type the missing words from the story.</p>
+    <div class="grid-3" id="gapRows"></div>
+    <div class="controls">
+      <button class="btn" id="gapCheck">Check Answers</button>
+      <button class="btn secondary hidden" id="gapShow">Show Correct Answers</button>
+    </div>
+    <div id="gapFeedback" class="feedback"></div>
+  </div>
+
+  <!-- Activity 3: Comprehension (MCQ) -->
+  <div class="card" id="comp">
+    <h2>Activity 3 — Comprehension Questions</h2>
+    <p class="small muted">Choose the best answer. (Words may be simple synonyms of the story.)</p>
+    <div id="compRows"></div>
+    <div class="controls">
+      <button class="btn" id="compCheck">Check Answers</button>
+      <button class="btn secondary hidden" id="compShow">Show Correct Answers</button>
+    </div>
+    <div id="compFeedback" class="feedback"></div>
+  </div>
+
+  <!-- Activity 4: Spelling Pattern Sorting -->
+  <div class="card" id="sorter">
+    <h2>Activity 4 — Spelling Pattern Sorting (<em>er</em>, <em>ir</em>, <em>ur</em>)</h2>
+    <p class="small muted">Drag each word into the correct column.</p>
+    <div class="legend">Word Bank</div>
+    <div id="bank" class="bank" aria-label="Word bank"></div>
+    <div class="grid-3" style="margin-top:.75rem">
+      <div>
+        <div class="legend">er</div>
+        <div id="col-er" class="drop" aria-label="er column"></div>
+      </div>
+      <div>
+        <div class="legend">ir</div>
+        <div id="col-ir" class="drop" aria-label="ir column"></div>
+      </div>
+      <div>
+        <div class="legend">ur</div>
+        <div id="col-ur" class="drop" aria-label="ur column"></div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="btn" id="sortCheck">Check Answers</button>
+      <button class="btn secondary hidden" id="sortShow">Show Correct Answers</button>
+    </div>
+    <div id="sortFeedback" class="feedback"></div>
+  </div>
+
+</div>
+
+<script>
+/* Utility */
+const shuffle = arr => {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+const byId = id => document.getElementById(id);
+
+/* =========================
+   Activity 1 — Vocabulary
+   ========================= */
+const vocabData = [
+  { word: "worker", answer: "a person who has a job" },
+  { word: "nurse",  answer: "a person who helps sick people" },
+  { word: "first",  answer: "before all others" },
+  { word: "bird",   answer: "an animal that can fly" },
+  { word: "turn",   answer: "move left or right" },
+  { word: "purple", answer: "a dark violet colour" }
+];
+
+// Collect unique definition choices and shuffle them for each dropdown
+const allDefs = vocabData.map(v => v.answer);
+const renderVocab = () => {
+  const container = byId("vocabRows");
+  container.innerHTML = "";
+  vocabData.forEach((item, idx) => {
+    const row = document.createElement("div");
+    row.className = "pair";
+    const lbl = document.createElement("label");
+    lbl.htmlFor = "vocab-" + idx;
+    lbl.textContent = item.word;
+    const sel = document.createElement("select");
+    sel.className = "third";
+    sel.id = "vocab-" + idx;
+
+    shuffle(allDefs).forEach(def => {
+      const opt = document.createElement("option");
+      opt.value = def;
+      opt.textContent = def;
+      sel.appendChild(opt);
+    });
+
+    row.appendChild(lbl);
+    row.appendChild(sel);
+    container.appendChild(row);
+  });
+};
+renderVocab();
+
+byId("vocabCheck").addEventListener("click", () => {
+  let correct = 0;
+  vocabData.forEach((item, idx) => {
+    const sel = byId("vocab-" + idx);
+    const isOK = sel.value === item.answer;
+    sel.classList.toggle("correct", isOK);
+    sel.classList.toggle("incorrect", !isOK);
+    if (isOK) correct++;
+  });
+  const msg = `${correct} / ${vocabData.length} correct`;
+  const fb = byId("vocabFeedback");
+  fb.textContent = msg;
+  fb.className = "feedback " + (correct === vocabData.length ? "ok" : "no");
+  byId("vocabShow").classList.remove("hidden");
+});
+
+byId("vocabShow").addEventListener("click", () => {
+  vocabData.forEach((item, idx) => {
+    const sel = byId("vocab-" + idx);
+    sel.value = item.answer;
+    sel.classList.remove("incorrect");
+    sel.classList.add("correct");
+  });
+});
+
+/* =========================
+   Activity 2 — Gapfill
+   ========================= */
+const gapItems = [
+  { clue: "Esther is a ____ at a small cafe.", answer: "worker" },
+  { clue: "They sit by the ____.", answer: "river" },
+  { clue: "Mina is a ____ at the clinic.", answer: "nurse" },
+  { clue: "A small ____ sits on a purple sign.", answer: "bird" },
+  { clue: "The wind starts to ____.", answer: "turn" },
+  { clue: "Esther zips her jacket over her blue ____.", answer: "shirt" },
+  { clue: "The first light is ____ on the river.", answer: "silver" },
+  { clue: "They take their cups to the ____.", answer: "bin" }
+];
+
+const renderGap = () => {
+  const grid = byId("gapRows");
+  grid.innerHTML = "";
+  gapItems.forEach((g, i) => {
+    const wrap = document.createElement("div");
+    const lab = document.createElement("label");
+    lab.setAttribute("for", "gap-" + i);
+    lab.textContent = g.clue;
+    const inp = document.createElement("input");
+    inp.type = "text";
+    inp.id = "gap-" + i;
+    inp.className = "third";
+    inp.setAttribute("autocomplete","off");
+    wrap.appendChild(lab);
+    wrap.appendChild(document.createElement("br"));
+    wrap.appendChild(inp);
+    grid.appendChild(wrap);
+  });
+};
+renderGap();
+
+byId("gapCheck").addEventListener("click", () => {
+  let correct = 0;
+  gapItems.forEach((g, i) => {
+    const el = byId("gap-" + i);
+    const val = (el.value || "").trim().toLowerCase();
+    const ok = val === g.answer.toLowerCase();
+    el.classList.toggle("correct", ok);
+    el.classList.toggle("incorrect", !ok);
+    if (ok) correct++;
+  });
+  const fb = byId("gapFeedback");
+  fb.textContent = `${correct} / ${gapItems.length} correct`;
+  fb.className = "feedback " + (correct === gapItems.length ? "ok" : "no");
+  byId("gapShow").classList.remove("hidden");
+});
+
+byId("gapShow").addEventListener("click", () => {
+  gapItems.forEach((g, i) => {
+    const el = byId("gap-" + i);
+    el.value = g.answer;
+    el.classList.remove("incorrect");
+    el.classList.add("correct");
+  });
+});
+
+/* =========================
+   Activity 3 — Comprehension
+   ========================= */
+const compQs = [
+  {
+    q: "When do the sisters meet?",
+    options: ["At night", "Before work", "After lunch"],
+    answer: "Before work"
+  },
+  {
+    q: "Where do they sit to eat?",
+    options: ["By the river", "Inside a bus", "On the clinic floor"],
+    answer: "By the river"
+  },
+  {
+    q: "What does Esther do at her job?",
+    options: ["She drives trucks", "She serves food and fills orders", "She fixes cars"],
+    answer: "She serves food and fills orders"
+  },
+  {
+    q: "What colour is the sign with the bird?",
+    options: ["Green", "Purple", "Black"],
+    answer: "Purple"
+  },
+  {
+    q: "Who helps a man with a sore arm?",
+    options: ["Esther", "Mina", "The girl with the purse"],
+    answer: "Mina"
+  },
+  {
+    q: "What happens with the girl's coins?",
+    options: ["They spill on the ground", "She puts them in a jar", "She pays for a burger"],
+    answer: "They spill on the ground"
+  }
+];
+
+const renderComp = () => {
+  const host = byId("compRows");
+  host.innerHTML = "";
+  compQs.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    // keep inner card subtle
+    card.style.padding = ".75rem .9rem";
+    card.style.borderRadius = "10px";
+    const p = document.createElement("p");
+    p.textContent = (idx+1) + ". " + item.q;
+    card.appendChild(p);
+
+    const opts = shuffle(item.options);
+    opts.forEach((opt, jdx) => {
+      const id = `comp-${idx}-${jdx}`;
+      const row = document.createElement("div");
+      row.className = "pair";
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = `comp-${idx}`;
+      radio.value = opt;
+      radio.id = id;
+      const lab = document.createElement("label");
+      lab.setAttribute("for", id);
+      lab.textContent = opt;
+      row.appendChild(radio);
+      row.appendChild(lab);
+      card.appendChild(row);
+    });
+    host.appendChild(card);
+  });
+};
+renderComp();
+
+byId("compCheck").addEventListener("click", () => {
+  let correct = 0;
+  compQs.forEach((item, idx) => {
+    const chosen = [...document.querySelectorAll(`input[name="comp-${idx}"]`)]
+      .find(r => r.checked);
+    if (chosen){
+      const ok = chosen.value === item.answer;
+      if (ok) correct++;
+      // highlight labels
+      [...document.querySelectorAll(`input[name="comp-${idx}"]`)].forEach(r => {
+        const lab = document.querySelector(`label[for="${r.id}"]`);
+        lab.style.fontWeight = (r.value === item.answer) ? "700" : "400";
+        lab.style.color = (r.value === item.answer) ? "var(--ok)" : "inherit";
+      });
+    }
+  });
+  const fb = byId("compFeedback");
+  fb.textContent = `${correct} / ${compQs.length} correct`;
+  fb.className = "feedback " + (correct === compQs.length ? "ok" : "no");
+  byId("compShow").classList.remove("hidden");
+});
+
+byId("compShow").addEventListener("click", () => {
+  compQs.forEach((item, idx) => {
+    const radios = [...document.querySelectorAll(`input[name="comp-${idx}"]`)];
+    radios.forEach(r => {
+      const lab = document.querySelector(`label[for="${r.id}"]`);
+      if (r.value === item.answer){
+        r.checked = true;
+        lab.style.fontWeight = "700";
+        lab.style.color = "var(--ok)";
+      } else {
+        lab.style.fontWeight = "400";
+        lab.style.color = "inherit";
+      }
+    });
+  });
+});
+
+/* =========================
+   Activity 4 — Sorting (Drag & Drop)
+   ========================= */
+const sortBank = [
+  // er
+  { w:"worker", c:"er" }, { w:"sister", c:"er" }, { w:"after", c:"er" }, { w:"dinner", c:"er" },
+  // ir
+  { w:"bird", c:"ir" }, { w:"first", c:"ir" }, { w:"shirt", c:"ir" }, { w:"girl", c:"ir" },
+  // ur
+  { w:"nurse", c:"ur" }, { w:"turn", c:"ur" }, { w:"purple", c:"ur" }, { w:"church", c:"ur" }
+];
+
+const makeChip = (text) => {
+  const el = document.createElement("div");
+  el.className = "chip";
+  el.draggable = true;
+  el.textContent = text;
+  el.setAttribute("data-word", text);
+  el.addEventListener("dragstart", e => {
+    e.dataTransfer.setData("text/plain", text);
+    e.dataTransfer.effectAllowed = "move";
+  });
+  return el;
+};
+
+const containers = {
+  bank: byId("bank"),
+  er: byId("col-er"),
+  ir: byId("col-ir"),
+  ur: byId("col-ur")
+};
+
+Object.values(containers).forEach(zone => {
+  zone.addEventListener("dragover", e => {
+    e.preventDefault(); e.dataTransfer.dropEffect = "move";
+    zone.style.background = "#e5f2ff";
+  });
+  zone.addEventListener("dragleave", () => zone.style.background = "");
+  zone.addEventListener("drop", e => {
+    e.preventDefault(); zone.style.background = "";
+    const text = e.dataTransfer.getData("text/plain");
+    const chip = [...document.querySelectorAll('.chip')].find(c => c.getAttribute('data-word') === text);
+    zone.appendChild(chip);
+  });
+});
+
+// render bank
+shuffle(sortBank).forEach(item => containers.bank.appendChild(makeChip(item.w)));
+
+function getColumnWords(colId){
+  return [...containers[colId].querySelectorAll('.chip')].map(c => c.getAttribute('data-word'));
+}
+
+byId("sortCheck").addEventListener("click", () => {
+  let total = sortBank.length;
+  let correct = 0;
+
+  // reset outlines
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('correct','incorrect'));
+
+  // mark each chip based on where it is
+  const correctMap = Object.fromEntries(sortBank.map(o => [o.w, o.c]));
+  ["er","ir","ur"].forEach(col => {
+    getColumnWords(col).forEach(word => {
+      const chip = [...document.querySelectorAll('.chip')].find(c => c.getAttribute('data-word') === word);
+      if (correctMap[word] === col){ chip.classList.add('correct'); correct++; }
+      else{ chip.classList.add('incorrect'); }
+    });
+  });
+
+  const fb = byId("sortFeedback");
+  fb.textContent = `${correct} / ${total} placed in the correct column`;
+  fb.className = "feedback " + (correct === total ? "ok" : "no");
+  byId("sortShow").classList.remove("hidden");
+});
+
+byId("sortShow").addEventListener("click", () => {
+  // move all chips to their correct columns
+  const correctMap = Object.fromEntries(sortBank.map(o => [o.w, o.c]));
+  document.querySelectorAll('.chip').forEach(chip => {
+    const w = chip.getAttribute('data-word');
+    const col = correctMap[w];
+    containers[col].appendChild(chip);
+    chip.classList.remove('incorrect');
+    chip.classList.add('correct');
+  });
+});
+</script>
+</body>
+</html>
